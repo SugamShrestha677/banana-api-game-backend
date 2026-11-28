@@ -87,6 +87,7 @@ export class AuthService {
       throw httpError('Email and password are required', 400);
     }
 
+    
     // ── 1. DB query (isolated — DB failure ≠ auth failure) ──
     let user;
     try {
@@ -96,6 +97,10 @@ export class AuthService {
     } catch (error) {
       console.error('[login] DB query failed:', error);
       throw httpError('Could not log you in. Please try again.', 500);
+    }
+
+    if (user?.banned) {
+      throw httpError('Account suspended. Contact support.', 403);
     }
 
     // ── 2. Auth check (generic message — prevents user enumeration) ──
@@ -173,6 +178,10 @@ export class AuthService {
       where: eq(users.id, stored.userId),
     });
     if (!user) throw new Error('User not found');
+
+    if (user.banned) {
+      throw httpError('Account suspended', 403);
+    }
 
     // 4. Issue a fresh access token
     const accessToken = this.generateAccessToken({

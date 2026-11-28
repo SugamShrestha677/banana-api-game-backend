@@ -11,6 +11,7 @@ import leaderboardRoutes from './routes/leaderboardRoutes';
 import userRoutes from './routes/userRoute';
 import gameSessionRoutes from './routes/gameSessionRoutes';
 import achievementRoutes from './routes/achievementRoutes';
+import adminRoutes from './routes/adminRoutes';
 const app = express();
 
 app.use(cors({ origin: 'http://localhost:3000', credentials: true }));
@@ -24,6 +25,8 @@ app.use('/api/users', userRoutes);
 app.use('/api/leaderboard', leaderboardRoutes);
 app.use('/api/games', gameSessionRoutes);
 app.use('/api/achievements', achievementRoutes);
+app.use('/api/admin', adminRoutes);
+
 
 
 export default app;

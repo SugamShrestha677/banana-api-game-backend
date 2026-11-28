@@ -14,6 +14,11 @@ export const users = pgTable('users', {
   highScore: integer("high_score").notNull().default(0),
   emailVerified: boolean('email_verified').default(false).notNull(),
   avatarUrl: varchar('avatar_url', { length: 512 }),
+  // ─── Admin ban system ───────────────────────────────
+  banned: boolean('banned').default(false).notNull(),
+  bannedAt: timestamp('banned_at', { withTimezone: true }),
+  bannedReason: varchar('banned_reason', { length: 255 }),
+  
   createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
 });

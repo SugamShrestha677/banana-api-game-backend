@@ -19,5 +19,6 @@ router.get('/me/stats', UserController.stats);
 router.get('/me/high-scores', UserController.highScores);
 router.post('/high-score', UserController.updateHighScore);
 router.post('/avatar', upload.single('avatar'), AvatarController.upload);
+router.delete('/avatar', AvatarController.remove);
 
 export default router;

@@ -28,7 +28,7 @@ export class AdminController {
 
   static async updateUser(req: Request, res: Response) {
     try {
-      const { id } = req.params;
+      const id = req.params.id as string;
       const { role, banned, bannedReason } = req.body;
 
       // Validate
@@ -60,7 +60,7 @@ export class AdminController {
 
   static async deleteUser(req: Request, res: Response) {
     try {
-      const { id } = req.params;
+      const id = req.params.id as string;
       const result = await AdminService.deleteUser(id, req.userId!);
       res.json(result);
     } catch (error) {

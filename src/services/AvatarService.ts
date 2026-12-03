@@ -59,4 +59,37 @@ export class AvatarService {
 
     return { avatarUrl: updatedUser.avatarUrl };
   }
+
+  /**
+   * Resets the user's avatar URL to null (default avatar),
+   * and deletes the old image from Cloudinary if possible.
+   */
+  static async deleteAvatar(userId: string) {
+    const user = await db.query.users.findFirst({
+      where: eq(users.id, userId),
+      columns: { avatarUrl: true },
+    });
+    if (!user) throw new Error('User not found');
+
+    const [updatedUser] = await db
+      .update(users)
+      .set({
+        avatarUrl: null,
+        updatedAt: new Date(),
+      })
+      .where(eq(users.id, userId))
+      .returning({ avatarUrl: users.avatarUrl });
+
+    if (user.avatarUrl) {
+      try {
+        await cloudinary.uploader.destroy(user.avatarUrl, {
+          invalidate: true,
+        });
+      } catch (err) {
+        console.error('[avatar] Failed to delete Cloudinary image:', err);
+      }
+    }
+
+    return { avatarUrl: null };
+  }
 }

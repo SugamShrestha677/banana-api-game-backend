@@ -27,4 +27,14 @@ export class AvatarController {
       res.status(500).json({ error: 'Could not upload profile picture.' });
     }
   }
+
+  static async remove(req: Request, res: Response) {
+    try {
+      const result = await AvatarService.deleteAvatar(req.userId!);
+      res.json(result);
+    } catch (error) {
+      console.error('[avatar remove]', error);
+      res.status(500).json({ error: 'Could not remove profile picture.' });
+    }
+  }
 }
